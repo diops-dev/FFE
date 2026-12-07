@@ -322,3 +322,5 @@ p{margin:0 0 14px}
 .vehicle-thumbs{aspect-ratio:auto;height:170px}
 .vehicle-photo--wide{aspect-ratio:auto;background:#0D1130}
 .vehicle-photo--wide img{height:auto;object-fit:contain}
+.vehicle-photo--full{aspect-ratio:auto;background:var(--white)}
+.vehicle-photo--full img{width:100%;height:auto;object-fit:contain;display:block}
