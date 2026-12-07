@@ -317,3 +317,8 @@ p{margin:0 0 14px}
 @media(max-width:640px){.vehicle-grid--2{grid-template-columns:1fr}}
 .vehicle-photo{aspect-ratio:820/490}
 .vehicle-photo img{object-position:center}
+.vehicle-thumbs--2{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.vehicle-photo{aspect-ratio:820/490}
+.vehicle-thumbs{aspect-ratio:auto;height:170px}
+.vehicle-photo--wide{aspect-ratio:auto;background:#0D1130}
+.vehicle-photo--wide img{height:auto;object-fit:contain}
