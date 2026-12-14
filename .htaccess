@@ -1,0 +1,10 @@
+# Les pages HTML et le script d'envoi ne sont jamais gardés en cache :
+# les visiteurs voient toujours la dernière version du site.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|php)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(js|css)$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+</IfModule>
