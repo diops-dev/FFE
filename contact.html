@@ -70,8 +70,10 @@
     <div class="card" style="padding:30px">
       <h3>Décrivez votre besoin</h3>
       <p class="muted">Remplissez le formulaire, FFE vous recontacte rapidement.</p>
-      <div id="form-success" class="badge badge-ok" style="display:none;margin:10px 0 18px"><svg viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Votre logiciel de messagerie s'ouvre avec le message pré-rempli · il ne reste plus qu'à l'envoyer.</span></div>
-      <form id="contact-form" novalidate>
+      <div id="form-success" class="badge badge-ok" role="status" style="display:none;margin:10px 0 18px"><svg viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Merci, votre demande a bien été envoyée. FFE vous recontacte rapidement.</span></div>
+      <div id="form-error" class="badge badge-err" role="alert" style="display:none;margin:10px 0 18px"><svg viewBox="0 0 24 24" fill="none"><path d="M12 8v5m0 3h.01M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>L'envoi a échoué.</span></div>
+      <form id="contact-form" action="envoi-contact.php" method="post" novalidate>
+        <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input id="site_web" name="site_web" type="text" tabindex="-1" autocomplete="off"></div>
         <div class="grid grid-2" style="gap:0 16px">
           <div class="form-field"><label for="nom">Nom</label><input id="nom" name="nom" type="text" required></div>
           <div class="form-field"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" required></div>
@@ -128,6 +130,6 @@
     </div>
   </div>
 </footer>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=2"></script>
 </body>
 </html>

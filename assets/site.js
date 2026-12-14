@@ -27,38 +27,44 @@ document.addEventListener('click', function(e){
 document.querySelectorAll('[data-year]').forEach(function(el){
   el.textContent = new Date().getFullYear();
 });
-// formulaire contact — ouvre le logiciel mail (mailto:) vers FFE
+// formulaire contact : envoi direct depuis le site (envoi-contact.php), sans ouvrir de messagerie
 var form = document.getElementById('contact-form');
 if(form){
-  var DEST = 'ffexpert16@gmail.com';
+  var okBox = document.getElementById('form-success');
+  var errBox = document.getElementById('form-error');
+  var btn = form.querySelector('button[type="submit"]');
+  var btnTexte = btn ? btn.textContent : '';
+  var montrer = function(el, texte){
+    if(!el) return;
+    if(texte){ var sp = el.querySelector('span'); if(sp) sp.textContent = texte; }
+    el.style.display = 'flex';
+    el.scrollIntoView({behavior:'smooth', block:'center'});
+  };
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    if(okBox) okBox.style.display = 'none';
+    if(errBox) errBox.style.display = 'none';
     var v = function(id){ var el=document.getElementById(id); return el ? el.value.trim() : ''; };
-    var nom = v('nom'), tel = v('tel'), email = v('email'), sujet = v('sujet'), msg = v('msg');
-
-    // validation minimale
-    if(!nom || !tel){
-      alert('Merci d\'indiquer au moins votre nom et votre téléphone.');
+    if(!v('nom') || !v('tel')){
+      montrer(errBox, 'Merci d\'indiquer au moins votre nom et votre téléphone.');
       return;
     }
-
-    var objet = 'Demande de contact — ' + (sujet || 'Site FFE') + (nom ? ' (' + nom + ')' : '');
-    var corps =
-      'Nom : ' + nom + '\n' +
-      'Téléphone : ' + tel + '\n' +
-      'Email : ' + (email || '—') + '\n' +
-      'Type de demande : ' + (sujet || '—') + '\n\n' +
-      'Message :\n' + (msg || '—') + '\n';
-
-    var lien = 'mailto:' + DEST +
-      '?subject=' + encodeURIComponent(objet) +
-      '&body=' + encodeURIComponent(corps);
-
-    // ouvre le client mail pré-rempli
-    window.location.href = lien;
-
-    // message de confirmation à l'écran
-    var ok = document.getElementById('form-success');
-    if(ok){ ok.style.display='flex'; ok.scrollIntoView({behavior:'smooth',block:'center'}); }
+    if(btn){ btn.disabled = true; btn.textContent = 'Envoi en cours…'; }
+    fetch('envoi-contact.php', { method:'POST', body:new FormData(form), headers:{'Accept':'application/json'} })
+      .then(function(r){ return r.json().catch(function(){ return {ok:false}; }); })
+      .then(function(rep){
+        if(rep && rep.ok){
+          form.reset();
+          montrer(okBox);
+        } else {
+          montrer(errBox, (rep && rep.erreur) || 'L\'envoi a échoué. Appelez-nous au 06 63 46 73 65.');
+        }
+      })
+      .catch(function(){
+        montrer(errBox, 'L\'envoi a échoué (connexion). Appelez-nous au 06 63 46 73 65.');
+      })
+      .then(function(){
+        if(btn){ btn.disabled = false; btn.textContent = btnTexte; }
+      });
   });
 }

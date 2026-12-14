@@ -120,6 +120,7 @@ p{margin:0 0 14px}
   font-weight:500;border:1px solid transparent}
 .badge-ice{background:var(--frost-blue);color:var(--glacier)}
 .badge-ok{background:rgba(31,157,111,.12);color:var(--ok)}
+.badge-err{background:rgba(225,27,46,.10);color:var(--signal)}
 .badge-signal{background:var(--signal-3);color:var(--signal)}
 
 /* ── Header ─────────────────────────────────────────── */
